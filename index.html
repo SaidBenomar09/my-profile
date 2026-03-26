@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saïd Benomar — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --sand: #e8dcc8;
+      --dark: #1a1410;
+      --brown: #5c3d2e;
+      --gold: #c9a84c;
+      --muted: #7a6a58;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-left::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      background: var(--dark);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      z-index: 3;
+    }
+
+    .tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .header-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.0;
+      margin-bottom: 8px;
+    }
+
+    .header-left h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      margin-top: 16px;
+    }
+
+    .header-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #c8bfb0;
+      max-width: 380px;
+      margin-bottom: 40px;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #c8bfb0;
+    }
+
+    .pill-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 60px 60px 80px;
+      position: relative;
+    }
+
+    .header-right::before {
+      content: 'SB';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 280px;
+      font-weight: 900;
+      color: var(--sand);
+      opacity: 0.4;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .photo-frame {
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-frame img {
+      width: 280px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px -12px 12px 12px;
+      border: 2px solid var(--gold);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 80px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 60px;
+      line-height: 1.1;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-left .section-title { margin-bottom: 20px; }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 40px;
+    }
+
+    .about-text {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--dark);
+    }
+
+    #skills .section-title { color: #fff; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .skill-card {
+      background: #2a211a;
+      padding: 40px 32px;
+      transition: background 0.3s;
+    }
+
+    .skill-card:hover { background: #3a2e24; }
+
+    .skill-card-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .skill-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 12px;
+      color: #c8bfb0;
+      border: 1px solid #3a2e24;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--cream);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 0;
+      width: 1px;
+      background: var(--sand);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -44px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .timeline-date {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .timeline-company {
+      font-size: 13px;
+      color: var(--brown);
+      font-weight: 500;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      background: #fff;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .edu-card {
+      background: var(--cream);
+      padding: 40px 32px;
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .edu-card:hover { border-color: var(--gold); }
+
+    .edu-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .edu-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .edu-school {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── LANGUAGES ── */
+    #languages {
+      background: var(--dark);
+      padding: 80px;
+    }
+
+    #languages .section-title { color: #fff; }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .lang-card {
+      text-align: center;
+      padding: 40px 20px;
+      border: 1px solid #2a211a;
+    }
+
+    .lang-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .lang-level {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .lang-bar {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 16px auto 0;
+    }
+
+    /* ── INTERESTS ── */
+    #interests {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .interest-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .interest-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .interest-icon {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: background 0.3s;
+    }
+
+    .interest-item:hover .interest-icon {
+      background: var(--gold);
+    }
+
+    .interest-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 60px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .footer-name span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; min-height: auto; }
+      .header-left { padding: 60px 32px; }
+      .header-left::after { display: none; }
+      .header-right { padding: 40px 32px; }
+      .header-right::before { font-size: 160px; }
+      #about { grid-template-columns: 1fr; gap: 40px; padding: 60px 32px; }
+      section { padding: 60px 32px; }
+      .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 24px; padding: 40px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-left">
+    <div class="tag">Portfolio — Recherche de Stage</div>
+    <h1>Saïd<br/><span>Benomar</span></h1>
+    <div class="subtitle">Bachelor en Management · ICN Business School</div>
+    <p class="header-desc">Étudiant dynamique, curieux et motivé, à la recherche d'un stage de deux mois pour développer mes compétences et contribuer activement aux projets d'une entreprise.</p>
+    <div class="contact-pills">
+      <div class="pill"><div class="pill-icon">✉</div>saidbenomar585@gmail.com</div>
+      <div class="pill"><div class="pill-icon">☎</div>+33 6 50 61 57 29</div>
+      <div class="pill"><div class="pill-icon">📍</div>Paris / Île-de-France</div>
+      <div class="pill"><div class="pill-icon">in</div>Saïd Benomar</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="photo-frame">
+      <!-- Remplacez src par votre photo si vous en avez une -->
+      <div style="width:280px;height:360px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:60px;color:var(--brown);border-radius:2px;">SB</div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; Scroll</div>
+</header>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-left fade-in">
+    <div class="section-label">À propos</div>
+    <h2 class="section-title">Qui<br/>suis-je ?</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-right fade-in">
+    <p class="about-text">Actuellement en première année de Bachelor en Management à l'ICN Business School (campus de Paris), je suis passionné par le monde de l'entreprise et des affaires. Mon parcours international — entre le Maroc et la France — m'a forgé une vraie capacité d'adaptation et une ouverture d'esprit que je mets au service de chaque projet.</p>
+    <p class="about-text">Rigoureux, sociable et assidu, je suis à la recherche d'un stage de deux mois pour enrichir mon expérience professionnelle et apporter ma contribution à une équipe motivante.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Stages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Langues</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">Bac mention AB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label fade-in">Compétences</div>
+  <h2 class="section-title fade-in">Ce que<br/>je maîtrise</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-card-label">Soft Skills</div>
+      <div class="skill-card-title">Qualités humaines</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Collaboration</span>
+        <span class="skill-tag">Assidu</span>
+        <span class="skill-tag">Sociable</span>
+        <span class="skill-tag">Rigoureux</span>
+        <span class="skill-tag">Adaptabilité</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-label">Hard Skills</div>
+      <div class="skill-card-title">Outils & Tech</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pack Office</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Certification PIX</span>
+        <span class="skill-tag">Comptabilité</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-label">Domaines</div>
+      <div class="skill-card-title">Secteurs explorés</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Expertise comptable</span>
+        <span class="skill-tag">Droit des affaires</span>
+        <span class="skill-tag">BTP / Chantier</span>
+        <span class="skill-tag">Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-label fade-in">Parcours</div>
+  <h2 class="section-title fade-in">Expériences<br/>professionnelles</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Depuis Septembre 2024</div>
+      <div class="timeline-title">Ambassadeur de l'école</div>
+      <div class="timeline-company">ICN Business School — Paris</div>
+      <div class="timeline-desc">Présentation de l'école durant des salons et Journées Portes Ouvertes. Présentation des différents programmes aux étudiants et parents d'élèves, représentation de l'institution.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Juillet 2023</div>
+      <div class="timeline-title">Stagiaire en expertise comptable</div>
+      <div class="timeline-company">4AC — Atlantic Africa Audit Accounting Consulting, Tanger</div>
+      <div class="timeline-desc">Classement des documents comptables, aide à la préparation des déclarations de TVA et à la rédaction de documents juridiques au sein d'un cabinet d'expertise comptable et de commissariat aux comptes.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Juillet 2021</div>
+      <div class="timeline-title">Assistant en menuiserie</div>
+      <div class="timeline-company">GETRAL — Bâtiment & Travaux, Tanger</div>
+      <div class="timeline-desc">Montage et assemblage de mobilier, installation et ajustement de divers types de meubles en respectant les plans et les consignes techniques dans un environnement de chantier.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-label fade-in">Formation</div>
+  <h2 class="section-title fade-in">Mon parcours<br/>académique</h2>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <div class="edu-year">2027</div>
+      <div class="edu-title">Bachelor en Management</div>
+      <div class="edu-school">ICN Business School — Paris<br/>(en cours, 2024–2027)</div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-year">2024</div>
+      <div class="edu-title">Baccalauréat Général — Mention Assez Bien</div>
+      <div class="edu-school">Lycée Eugène Regnault — Tanger, Maroc<br/>Spécialités SVT & LLCER Anglais</div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-year">2021</div>
+      <div class="edu-title">Brevet des Collèges — Mention Assez Bien</div>
+      <div class="edu-school">Lycée Eugène Regnault — Tanger, Maroc</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LANGUAGES ── -->
+<section id="languages">
+  <div class="section-label fade-in">Langues</div>
+  <h2 class="section-title fade-in">Plurilingue<br/>& connecté au monde</h2>
+  <div class="lang-grid">
+    <div class="lang-card fade-in">
+      <div class="lang-name">Français</div>
+      <div class="lang-level">Courant</div>
+      <div class="lang-bar" style="width:100%;"></div>
+    </div>
+    <div class="lang-card fade-in">
+      <div class="lang-name">Anglais</div>
+      <div class="lang-level">B2</div>
+      <div class="lang-bar" style="width:75%;"></div>
+    </div>
+    <div class="lang-card fade-in">
+      <div class="lang-name">Arabe</div>
+      <div class="lang-level">B1</div>
+      <div class="lang-bar" style="width:55%;"></div>
+    </div>
+    <div class="lang-card fade-in">
+      <div class="lang-name">Espagnol</div>
+      <div class="lang-level">A2</div>
+      <div class="lang-bar" style="width:30%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTERESTS ── -->
+<section id="interests">
+  <div class="section-label fade-in">Loisirs</div>
+  <h2 class="section-title fade-in">Centres d'intérêt</h2>
+  <div class="interest-row">
+    <div class="interest-item fade-in">
+      <div class="interest-icon">⚽</div>
+      <div class="interest-label">Football</div>
+    </div>
+    <div class="interest-item fade-in">
+      <div class="interest-icon">🎬</div>
+      <div class="interest-label">Cinéma</div>
+    </div>
+    <div class="interest-item fade-in">
+      <div class="interest-icon">🎵</div>
+      <div class="interest-label">Musique</div>
+    </div>
+    <div class="interest-item fade-in">
+      <div class="interest-icon">✈️</div>
+      <div class="interest-label">Voyage</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-name">Saïd <span>Benomar</span></div>
+  <div class="footer-links">
+    <a href="mailto:saidbenomar585@gmail.com">Email</a>
+    <a href="tel:+33650615729">Téléphone</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in, .timeline-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
